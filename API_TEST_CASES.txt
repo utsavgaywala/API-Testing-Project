@@ -1,0 +1,109 @@
+=============================
+API TEST CASE DOCUMENT
+=============================
+
+PROJECT: API Testing Project (Postman)
+APIs Used: JSONPlaceholder, DummyJSON
+
+--------------------------------------------------
+1. GET USERS API
+--------------------------------------------------
+Test Case ID: TC_API_001
+Scenario: Verify users list retrieval
+Method: GET
+Endpoint: /users
+Expected Status: 200
+Validation:
+- Response is array
+- Users list present
+- Each user has id, name, email
+
+--------------------------------------------------
+2. GET SINGLE USER API
+--------------------------------------------------
+Test Case ID: TC_API_002
+Scenario: Verify single user retrieval
+Method: GET
+Endpoint: /users/1
+Expected Status: 200
+Validation:
+- Response is object
+- User id present
+- User fields present
+
+--------------------------------------------------
+3. GET INVALID USER (Negative)
+--------------------------------------------------
+Test Case ID: TC_API_003
+Scenario: Verify invalid user handling
+Method: GET
+Endpoint: /users/999
+Expected Status: 404 OR empty response
+Validation:
+- API handles invalid user
+- No server error
+
+--------------------------------------------------
+4. CREATE USER API (POST)
+--------------------------------------------------
+Test Case ID: TC_API_004
+Scenario: Verify user creation
+Method: POST
+Endpoint: /users
+Expected Status: 201
+Validation:
+- Response is object
+- ID generated
+- Response contains request data
+
+--------------------------------------------------
+5. UPDATE USER API (PUT)
+--------------------------------------------------
+Test Case ID: TC_API_005
+Scenario: Verify user update
+Method: PUT
+Endpoint: /users/1
+Expected Status: 200
+Validation:
+- Updated data returned
+- Response is object
+
+--------------------------------------------------
+6. DELETE USER API
+--------------------------------------------------
+Test Case ID: TC_API_006
+Scenario: Verify user deletion
+Method: DELETE
+Endpoint: /users/1
+Expected Status: 200 OR 204
+Validation:
+- Successful status returned
+- No error response
+
+--------------------------------------------------
+7. LOGIN SUCCESS API
+--------------------------------------------------
+Test Case ID: TC_API_007
+Scenario: Verify login success
+Method: POST
+Endpoint: /auth/login
+Expected Status: 200
+Validation:
+- Access token present
+- Response contains user info
+
+--------------------------------------------------
+8. LOGIN FAILURE API (Negative)
+--------------------------------------------------
+Test Case ID: TC_API_008
+Scenario: Verify login failure
+Method: POST
+Endpoint: /auth/login
+Expected Status: 400 OR 401
+Validation:
+- Error message returned
+- Login rejected
+
+=============================
+END OF DOCUMENT
+=============================
